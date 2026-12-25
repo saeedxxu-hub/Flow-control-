@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLOW CONTROL | إدارة الحضور</title>
+<style>
+:root{--bg:#080b10;--panel:#111923;--panel2:#172331;--line:#26394b;--blue:#08a9ef;--cyan:#35c5ff;--white:#f4f8fb;--muted:#9bb0c2;--green:#35c98b;--red:#ff6474;--amber:#f0b429}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#102437 0,#080b10 42%);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#00121c;font-weight:700}button.secondary{background:#24394b;color:#eaf7ff;border:1px solid #36536b}button.danger{background:#542630;color:#ffdce1;border:1px solid #82404b}button.success{background:#1d4d3a;color:#c9f7e3;border:1px solid #2f7a5c}button.small{padding:7px 10px;font-size:12px}button:disabled{opacity:.5;cursor:not-allowed}
+input,select{width:100%;padding:11px;background:#0a1119;border:1px solid var(--line);border-radius:9px;color:var(--white);outline:none}input:focus,select:focus{border-color:var(--blue)}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}.hidden{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 4vw;border-bottom:1px solid #203244;background:#070a0eea;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:13px}.brand-logo{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#000;border:1px solid #1e3244;border-radius:10px;padding:8px 14px;min-width:130px;line-height:1}
+.brand-logo .wm{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:22px;letter-spacing:3px;color:#fff;display:inline-flex;flex-direction:row;align-items:center;direction:ltr;unicode-bidi:isolate}
+.brand-logo .sub{font-family:Arial,Helvetica,sans-serif;font-size:8px;letter-spacing:4px;color:#dce8f2;margin-top:4px;font-weight:600}
+.brand-logo.lg{padding:16px 28px;margin:0 auto 14px;display:flex;width:fit-content;border-radius:14px}
+.brand-logo.lg .wm{font-size:38px;letter-spacing:3px}
+.brand-logo.lg .sub{font-size:11px;letter-spacing:6px;margin-top:6px}
+.brand-logo svg.o-ring{width:0.86em;height:0.86em;display:inline-block;vertical-align:middle}
+main{max-width:1250px;margin:auto;padding:25px 20px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.muted{color:var(--muted)}.smalltxt{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}.stat,.card{background:linear-gradient(145deg,#14202c,#0e151e);border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{font-size:27px;color:var(--cyan);display:block;margin-top:7px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#152433;color:#c9e8f8;border:1px solid #2a4358}.tabs button.active{background:var(--blue);color:#00121c}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;min-width:860px;border:1.5px solid #3b5870}th,td{text-align:right;padding:12px;border:1px solid #31495d;font-size:13px}th{color:var(--cyan);font-weight:700}td{color:#e3edf5}.tablewrap{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#16374b;color:#8edbff;font-size:11px}.pill.ok{background:#173d2e;color:#7ef0be}.pill.wait{background:#3d3214;color:#ffd875}.pill.no{background:#471e26;color:#ff9aa6}.pill.sup{background:#3b2754;color:#d6b8ff}.pill.adm{background:#1d3b5c;color:#93d1ff}.notice{padding:12px 14px;border-radius:10px;background:#342d17;border:1px solid #67552b;color:#f4e3a8;line-height:1.7;font-size:13px;margin:14px 0}
+.syncbar{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:11px;background:#132838;border:1px solid #294c66;color:#9cd8f5}
+.syncbar.cloud{background:#12382a;border-color:#266d53;color:#7ef0be}.syncbar.err{background:#471e26;border-color:#82404b;color:#ff9aa6}
+.login{max-width:460px;margin:6vh auto;padding:26px}.login h2{text-align:center}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.qrbox{background:white;border-radius:12px;padding:12px;display:inline-flex;min-height:170px;min-width:170px;align-items:center;justify-content:center}.qrbox img,.qrbox canvas{max-width:100%}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#263746;border:1px solid #355066;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#8edbff}
+#reader{max-width:430px;background:#fff;border-radius:12px;overflow:hidden;margin-top:12px}footer{text-align:center;padding:30px;color:#71899d;font-size:12px}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{width:100%;max-width:560px;background:linear-gradient(145deg,#14202c,#0e151e);border:1px solid var(--line);border-radius:16px;padding:20px;max-height:92vh;overflow:auto}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-logo" aria-label="FLOW CONTROL">
+      <div class="wm">FL<span style="color:#0ea5e9;display:inline-block;transform:scale(1.06);text-shadow:0 0 10px rgba(14,165,233,.45)">O</span>W</div>
+      <div class="sub">CONTROL</div>
+    </div>
+    <div><b>FLOW CONTROL</b><br><span class="smalltxt" style="letter-spacing:2px;color:var(--cyan)">ATTENDANCE MANAGEMENT</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span id="syncBadge" class="syncbar">جاري الاتصال بـ Supabase...</span>
+    <div id="headerActions" class="hidden"><span id="who" class="smalltxt"></span> <button class="secondary small" onclick="logout()">خروج</button></div>
+  </div>
+</header>
+<main>
+<section id="loginView" class="card login">
+<div class="brand-logo lg" aria-label="FLOW CONTROL">
+  <div class="wm">FL<span style="color:#0ea5e9;display:inline-block;transform:scale(1.06);text-shadow:0 0 10px rgba(14,165,233,.45)">O</span>W</div>
+  <div class="sub">CONTROL</div>
+</div>
+<h2>تسجيل الدخول</h2>
+<div class="notice">المزامنة السحابية مفعّلة عبر <b>Supabase</b> (جدول <code>flow_state</code>).</div>
+<label>البريد الإلكتروني</label><input id="loginEmail" type="email" placeholder="name@example.com">
+<label>كلمة المرور</label><input id="loginPass" type="password" placeholder="كلمة المرور">
+<div class="actions"><button style="width:100%" onclick="login()">دخول</button></div>
+<div class="actions"><button class="secondary" style="width:100%" onclick="toggleReg(true)">إنشاء حساب جديد</button></div>
+</section>
+
+<section id="registerView" class="card login hidden"><h2>إنشاء حساب</h2>
+<label>الاسم الكامل</label><input id="rName"><label>البريد الإلكتروني</label><input id="rEmail" type="email"><label>كلمة المرور (6 خانات على الأقل)</label><input id="rPass" type="password"><label>رقم الهوية</label><input id="rNid"><label>رقم الجوال</label><input id="rPhone" type="tel"><label>الصورة الشخصية</label><input id="rPhoto" type="file" accept="image/*">
+<div class="actions"><button style="width:100%" onclick="register()">تسجيل</button><button class="secondary" style="width:100%" onclick="toggleReg(false)">لدي حساب</button></div></section>
+
+<section id="passView" class="card login hidden"><h2>غيّر كلمة المرور المؤقتة</h2><label>كلمة المرور الجديدة (8 خانات على الأقل)</label><input id="np1" type="password"><label>تأكيدها</label><input id="np2" type="password"><div class="actions"><button style="width:100%" onclick="changePass()">حفظ ودخول</button></div></section>
+
+<section id="appView" class="hidden">
+<div class="topline"><div><h1 style="margin:0">لوحة التحكم</h1><p class="muted" style="margin:6px 0">إدارة الفعاليات والحضور والمستحقات</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="secondary small" onclick="syncNow()">مزامنة الآن</button><span class="pill" id="roleLabel"></span></div></div>
+<div class="grid">
+<div class="stat">المستخدمون<strong id="statUsers">0</strong></div><div class="stat">الفعاليات<strong id="statEvents">0</strong></div><div class="stat">طلبات معلّقة<strong id="statPending">0</strong></div><div class="stat">إجمالي المستحقات<strong id="statDue">0 ر.س</strong></div>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div id="panel"></div>
+</section>
+</main>
+<div id="modalRoot"></div>
+<footer>FLOW CONTROL · Attendance Management System</footer>
+<script>
+const KEY='flow_control_demo_v1';
+const SB_URL='https://jfbdndwkphdocmvasgdo.supabase.co';
+const SB_KEY='sb_publishable_bj13KAF7fTudt1dscxt4BA_RXBU8jZ-';
+const SB_TABLE='flow_state';
+const SB_ROW_ID='main';
+
+const initial={
+  users:[{id:'u-owner',name:'مدير النظام',email:'saeedxxu@gmail.com',password:'123456789',mustChange:true,phone:'',nationalId:'',photo:'',role:'Super Admin',active:true}],
+  events:[],
+  attendance:[],
+  applications:[]
+};
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||initial;
+if(!Array.isArray(db.applications)) db.applications=[];
+let current=null, scanner=null, activeTab='dashboard', pollTimer=null, sbPushTimer=null, sbReady=false;
+
+function sbHeaders(extra={}){
+  return Object.assign({
+    'apikey':SB_KEY,
+    'Authorization':'Bearer '+SB_KEY,
+    'Content-Type':'application/json'
+  },extra);
+}
+
+function setSyncStatus(text,cls){
+  const el=document.getElementById('syncBadge');
+  if(!el)return;
+  el.textContent=text;
+  el.className='syncbar'+(cls?' '+cls:'');
+}
+function applyState(remote){
+  if(!remote||!Array.isArray(remote.users)||!remote.users.length)return;
+  db={
+    users:remote.users,
+    events:Array.isArray(remote.events)?remote.events:[],
+    attendance:Array.isArray(remote.attendance)?remote.attendance:[],
+    applications:Array.isArray(remote.applications)?remote.applications:[]
+  };
+  localStorage.setItem(KEY,JSON.stringify(db));
+  if(current){
+    const fresh=db.users.find(u=>u.id===current.id);
+    if(fresh) current=fresh;
+    render();
+  }
+}
+function hasMeaningfulData(obj){
+  if(!obj||!Array.isArray(obj.users))return false;
+  const hasExtraUsers=obj.users.length>1||(obj.users[0]&&obj.users[0].mustChange===false);
+  return hasExtraUsers||(obj.events&&obj.events.length>0)||(obj.attendance&&obj.attendance.length>0)||(obj.applications&&obj.applications.length>0);
+}
+
+async function pullSupabase(){
+  try{
+    const url=`${SB_URL}/rest/v1/${SB_TABLE}?id=eq.${encodeURIComponent(SB_ROW_ID)}&select=payload`;
+    const res=await fetch(url,{headers:sbHeaders()});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const rows=await res.json();
+    const payload=rows?.[0]?.payload;
+    if(payload&&typeof payload==='object'&&Array.isArray(payload.users)&&payload.users.length){
+      applyState(payload);
+      sbReady=true;
+      setSyncStatus('Supabase متصل','cloud');
+      return true;
+    }
+    sbReady=true;
+    setSyncStatus('Supabase متصل (جاهز للرفع)','cloud');
+    if(hasMeaningfulData(db)) await pushSupabase();
+    return false;
+  }catch(e){
+    console.warn('Supabase pull:',e);
+    setSyncStatus('تعذر الاتصال بـ Supabase','err');
+    return false;
+  }
+}
+
+async function pushSupabase(){
+  try{
+    const patchUrl=`${SB_URL}/rest/v1/${SB_TABLE}?id=eq.${encodeURIComponent(SB_ROW_ID)}`;
+    let res=await fetch(patchUrl,{
+      method:'PATCH',
+      headers:sbHeaders({'Prefer':'return=minimal'}),
+      body:JSON.stringify({payload:db})
+    });
+    if(res.status===404||res.status===406){
+      const postUrl=`${SB_URL}/rest/v1/${SB_TABLE}`;
+      res=await fetch(postUrl,{
+        method:'POST',
+        headers:sbHeaders({'Prefer':'resolution=merge-duplicates,return=minimal'}),
+        body:JSON.stringify({id:SB_ROW_ID,payload:db})
+      });
+    }
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    sbReady=true;
+    setSyncStatus('Supabase متصل','cloud');
+  }catch(e){
+    console.warn('Supabase push:',e);
+    setSyncStatus('خطأ في حفظ Supabase','err');
+  }
+}
+
+function scheduleSupabasePush(){
+  clearTimeout(sbPushTimer);
+  sbPushTimer=setTimeout(pushSupabase,300);
+}
+
+async function syncNow(){
+  setSyncStatus('جاري المزامنة...','');
+  await pullSupabase();
+  await pushSupabase();
+}
+function startPolling(){
+  if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
+  pullSupabase();
+  pollTimer=setInterval(()=>{
+    pullSupabase();
+  },12000);
+}
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  scheduleSupabasePush();
+}
+
+
+{
+  let o=db.users.find(u=>u.id==='u-owner');
+  if(o&&o.email!=='saeedxxu@gmail.com'){
+    db.users=db.users.filter(u=>u===o||u.email!=='saeedxxu@gmail.com');
+    Object.assign(o,{email:'saeedxxu@gmail.com',password:'123456789',role:'Super Admin',active:true,mustChange:true});
+    save();
+  }
+}
+function parseIsoDateLocal(dateStr){
+  if(!dateStr)return null;
+  const m=String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m) return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+  const d=new Date(dateStr);
+  return isNaN(d.getTime())?null:new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+function formatShortDate(dateObj){
+  if(!dateObj||isNaN(dateObj.getTime()))return '';
+  return `${dateObj.getDate()}/${dateObj.getMonth()+1}`;
+}
+function addDaysToDate(baseDate,offset){
+  if(!baseDate)return null;
+  const d=new Date(baseDate.getFullYear(),baseDate.getMonth(),baseDate.getDate());
+  d.setDate(d.getDate()+offset);
+  return d;
+}
+function getEventDayDates(ev){
+  const totalDays=Math.max(1,parseInt(ev?.durationDays,10)||1);
+  const start=parseIsoDateLocal(ev?.date);
+  return Array.from({length:totalDays},(_,i)=>{
+    const d=start?addDaysToDate(start,i):null;
+    return {
+      dayNum:i+1,
+      dateObj:d,
+      label:d?formatShortDate(d):`اليوم ${i+1}`,
+      fullLabel:d?`${formatShortDate(d)} (اليوم ${i+1})`:`اليوم ${i+1}`
+    };
+  });
+}
+function getEventTrainingDates(ev){
+  const totalTrainingDays=ev?.hasTraining?Math.max(1,parseInt(ev.trainingDays,10)||1):0;
+  return Array.from({length:totalTrainingDays},(_,i)=>({
+    trainNum:i+1,
+    dateObj:null,
+    label:`تدريب ${i+1}`,
+    fullLabel:`تدريب ${i+1}`
+  }));
+}
+function getAttendanceDateLabel(rec,dayNum,ev){
+  const byMap=rec?.dayDates?.[String(dayNum)]||rec?.dayDates?.[dayNum];
+  if(byMap){
+    const parsed=parseIsoDateLocal(byMap);
+    if(parsed)return formatShortDate(parsed);
+    return String(byMap);
+  }
+  if(rec?.at){
+    const atDate=new Date(rec.at);
+    if(!isNaN(atDate.getTime())&&Array.isArray(rec.days)&&rec.days.length===1&&rec.days[0]===dayNum){
+      return formatShortDate(atDate);
+    }
+  }
+  const dayMeta=getEventDayDates(ev)[dayNum-1];
+  return dayMeta?dayMeta.label:`اليوم ${dayNum}`;
+}
+function getTrainingDateLabel(rec,trainNum,ev){
+  return `تدريب ${trainNum}`;
+}
+
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(n){return (Number(n)||0).toLocaleString('ar-SA')+' ر.س';}
+function time(t){return t?new Date(t).toLocaleString('ar-SA-u-ca-gregory',{dateStyle:'short',timeStyle:'short'}):'—';}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';}
+
+function rolePriority(role){
+  if(role==='Super Admin'||role==='Admin') return 1;
+  if(role==='Supervisor') return 2;
+  if(role==='Organizer') return 3;
+  return 4;
+}
+function roleArabic(role){
+  const map={'Super Admin':'سوبر أدمن','Admin':'أدمن','Supervisor':'مشرف','Organizer':'منظم','User':'منظم / مستخدم'};
+  return map[role]||role||'—';
+}
+function getDueForRole(ev,role){
+  if(!ev) return 0;
+  if(role==='Supervisor'){
+    return ev.supervisorRate!==undefined && ev.supervisorRate!=='' ? (Number(ev.supervisorRate)||0) : (Number(ev.rate)||0);
+  }
+  return Number(ev.rate)||0;
+}
+
+function compressImage(file,maxSize=220,quality=0.72){
+  return new Promise((resolve)=>{
+    if(!file){resolve('');return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=()=>resolve(reader.result||'');
+      img.src=reader.result;
+    };
+    reader.onerror=()=>resolve('');
+    reader.readAsDataURL(file);
+  });
+}
+
+function avatarHtml(u){
+  if(u&&u.photo){
+    return `<img class="avatar" src="${u.photo}" alt="${esc(u.name)}" onclick="previewPhoto('${u.id}')" style="cursor:pointer" title="عرض الصورة">`;
+  }
+  const ch=esc(((u&&u.name)||'م').trim().charAt(0)||'م');
+  return `<span class="avatar">${ch}</span>`;
+}
+function previewPhoto(id){
+  const u=db.users.find(x=>x.id===id);
+  if(!u||!u.photo)return;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" style="text-align:center">
+    <h3 style="margin-top:0">${esc(u.name)} — ${esc(roleArabic(u.role))}</h3>
+    <img src="${u.photo}" alt="${esc(u.name)}" style="max-width:100%;max-height:65vh;border-radius:12px;border:1px solid var(--line)">
+    <div class="actions" style="justify-content:center"><button class="secondary" onclick="closeModal()">إغلاق</button></div>
+  </div></div>`;
+}
+
+async function login(){
+  await pullSupabase();
+  let e=document.getElementById('loginEmail').value.trim().toLowerCase(),p=document.getElementById('loginPass').value;
+  let u=db.users.find(x=>x.email.toLowerCase()===e&&x.password===p&&x.active!==false);
+  if(!u){alert('بيانات الدخول غير صحيحة أو الحساب موقوف');return;}
+  current=u;
+  if(u.mustChange){document.getElementById('loginView').classList.add('hidden');document.getElementById('passView').classList.remove('hidden');return;}
+  showApp();
+}
+function changePass(){
+  let a=document.getElementById('np1').value,b=document.getElementById('np2').value;
+  if(a.length<8||a!==b||a===current.password){alert('اكتب كلمة مرور جديدة من 8 خانات على الأقل، وأكدها');return;}
+  current.password=a;delete current.mustChange;save();
+  document.getElementById('np1').value=document.getElementById('np2').value='';
+  document.getElementById('passView').classList.add('hidden');showApp();
+}
+function toggleReg(on){document.getElementById('loginView').classList.toggle('hidden',on);document.getElementById('registerView').classList.toggle('hidden',!on);}
+async function register(){
+  await pullSupabase();
+  let v=i=>document.getElementById(i).value.trim();
+  let name=v('rName'),email=v('rEmail').toLowerCase(),password=document.getElementById('rPass').value;
+  if(!name||!validEmail(email)||password.length<6){alert('أكمل الاسم وبريداً صحيحاً وكلمة مرور من 6 خانات على الأقل');return;}
+  if(db.users.some(u=>u.email.toLowerCase()===email)){alert('البريد مسجل مسبقاً');return;}
+  const photo=await compressImage(document.getElementById('rPhoto').files[0]);
+  let u={id:'u-'+Date.now(),name,email,password,role:'Organizer',nationalId:v('rNid'),phone:v('rPhone'),photo,active:true};
+  db.users.push(u);save();
+  document.querySelectorAll('#registerView input').forEach(i=>i.value='');
+  document.getElementById('registerView').classList.add('hidden');
+  current=u;showApp();
+}
+
+function isOwner(){return current?.role==='Super Admin';}
+function isAdmin(){return ['Super Admin','Admin'].includes(current?.role);}
+function isSupervisor(){return current?.role==='Supervisor';}
+function canManage(u){
+  return !!u && u.id!=='u-owner' && u.id!==current.id && (isOwner() || (isAdmin() && !['Admin','Super Admin'].includes(u.role)));
+}
+function canEditUser(u){
+  return !!u && (isOwner() || (isAdmin() && u.id!=='u-owner' && u.role!=='Super Admin'));
+}
+
+function openEditUser(id){
+  let u=db.users.find(x=>x.id===id);
+  if(!canEditUser(u)){alert('لا تملك صلاحية تعديل هذا الحساب.');return;}
+  const roleOptions = isOwner()
+    ? ['Super Admin','Admin','Supervisor','Organizer','User']
+    : ['Supervisor','Organizer','User'];
+  document.getElementById('modalRoot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3 style="margin-top:0">تعديل بيانات المستخدم</h3>
+    <div class="formgrid">
+      <div class="wide"><label>الاسم الكامل</label><input id="euName" value="${esc(u.name)}"></div>
+      <div><label>البريد الإلكتروني</label><input id="euEmail" type="email" value="${esc(u.email)}"></div>
+      <div><label>كلمة المرور</label><input id="euPass" value="${esc(u.password)}"></div>
+      <div><label>رقم الهوية</label><input id="euNid" value="${esc(u.nationalId||'')}"></div>
+      <div><label>رقم الجوال</label><input id="euPhone" value="${esc(u.phone||'')}"></div>
+      <div class="wide"><label>تحديث الصورة الشخصية</label><input id="euPhoto" type="file" accept="image/*"></div>
+      ${u.id!=='u-owner'?`<div class="wide"><label>الصلاحية</label><select id="euRole">${roleOptions.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${roleArabic(r)} (${r})</option>`).join('')}</select></div>`:''}
+    </div>
+    <div class="actions">
+      <button onclick="saveEditUser('${u.id}')">حفظ التعديلات</button>
+      <button class="secondary" onclick="closeModal()">إلغاء</button>
+    </div>
+  </div></div>`;
+}
+async function saveEditUser(id){
+  let u=db.users.find(x=>x.id===id);
+  if(!canEditUser(u))return;
+  let name=document.getElementById('euName').value.trim();
+  let email=document.getElementById('euEmail').value.trim().toLowerCase();
+  let pass=document.getElementById('euPass').value;
+  if(!name||!validEmail(email)||pass.length<6){alert('تحقق من الاسم والبريد وكلمة المرور (6 خانات على الأقل).');return;}
+  if(db.users.some(x=>x.id!==u.id&&x.email.toLowerCase()===email)){alert('هذا البريد مستخدم بالفعل لحساب آخر.');return;}
+  const newPhotoFile=document.getElementById('euPhoto').files[0];
+  if(newPhotoFile) u.photo=await compressImage(newPhotoFile);
+  u.name=name; u.email=email; u.password=pass;
+  u.nationalId=document.getElementById('euNid').value.trim();
+  u.phone=document.getElementById('euPhone').value.trim();
+  let roleEl=document.getElementById('euRole');
+  if(roleEl&&u.id!=='u-owner'){
+    if(!isOwner() && ['Admin','Super Admin'].includes(roleEl.value)){
+      alert('فقط السوبر أدمن يمكنه منح صلاحية أدمن أو سوبر أدمن.');return;
+    }
+    u.role=roleEl.value;
+  }
+  delete u.mustChange;
+  if(current.id===u.id) document.getElementById('who').textContent=u.name;
+  save(); closeModal(); render();
+}
+
+function deleteUser(id){
+  let u=db.users.find(x=>x.id===id);
+  if(!canManage(u))return;
+  if(!confirm('حذف حساب '+u.name+' ('+u.email+') مع سجلات حضوره وطلباته نهائياً؟'))return;
+  db.users=db.users.filter(x=>x.id!==id);
+  db.attendance=db.attendance.filter(a=>a.userId!==id);
+  db.applications=db.applications.filter(a=>a.userId!==id);
+  save();render();
+}
+
+function openEditEvent(id){
+  if(!isAdmin())return;
+  let e=db.events.find(x=>x.id===id);
+  if(!e)return;
+  const supVal = e.supervisorRate!==undefined ? Number(e.supervisorRate) : Number(e.rate);
+  const daysVal = Math.max(1,parseInt(e.durationDays,10)||1);
+  const hasTr = !!e.hasTraining;
+  const trRate = e.trainingRate!==undefined ? Number(e.trainingRate) : 100;
+  const trSupRate = e.trainingSupervisorRate!==undefined ? Number(e.trainingSupervisorRate) : 100;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3 style="margin-top:0">تعديل الفعالية والمبالغ</h3>
+    <div class="formgrid">
+      <div class="wide"><label>اسم الفعالية</label><input id="eeName" value="${esc(e.name)}"></div>
+      <div><label>تاريخ الفعالية</label><input id="eeDate" type="date" value="${esc(e.date)}"></div>
+      <div><label>مدة الفعالية (عدد الأيام)</label><input id="eeDays" type="number" min="1" max="60" value="${daysVal}"></div>
+      <div><label>الحالة</label><select id="eeStatus"><option ${e.status==='مفتوحة'?'selected':''}>مفتوحة</option><option ${e.status==='مغلقة'?'selected':''}>مغلقة</option></select></div>
+      <div><label>مبلغ المنظمين / الأدمن لليوم (ريال)</label><input id="eeRate" type="number" min="0" value="${Number(e.rate)||0}"></div>
+      <div><label>مبلغ المشرفين لليوم (ريال)</label><input id="eeSupRate" type="number" min="0" value="${supVal||0}"></div>
+      <div><label>أيام التدريب</label><select id="eeHasTraining" onchange="toggleEeTrainingRates()"><option value="none" ${!hasTr?'selected':''}>لا يوجد</option><option value="yes" ${hasTr?'selected':''}>يوجد أيام تدريب</option></select></div>
+      <div><label>عدد أيام التدريب</label><input id="eeTrainDays" type="number" min="0" max="30" value="${hasTr?Math.max(1,parseInt(e.trainingDays,10)||1):0}" ${!hasTr?'disabled':''}></div>
+      <div><label>يومية التدريب للمنظمين (ريال)</label><input id="eeTrainRate" type="number" min="0" value="${trRate}" ${!hasTr?'disabled':''}></div>
+      <div class="wide"><label>يومية التدريب للمشرفين (ريال)</label><input id="eeTrainSupRate" type="number" min="0" value="${trSupRate}" ${!hasTr?'disabled':''}></div>
+    </div>
+    <div class="actions">
+      <button onclick="saveEditEvent('${e.id}')">حفظ التعديلات</button>
+      <button class="secondary" onclick="closeModal()">إلغاء</button>
+    </div>
+  </div></div>`;
+}
+function toggleEeTrainingRates(){
+  const has=document.getElementById('eeHasTraining')?.value==='yes';
+  const d=document.getElementById('eeTrainDays');
+  const r1=document.getElementById('eeTrainRate');
+  const r2=document.getElementById('eeTrainSupRate');
+  if(d){d.disabled=!has;if(has&&(!parseInt(d.value,10)||parseInt(d.value,10)<1))d.value=1;}
+  if(r1) r1.disabled=!has;
+  if(r2) r2.disabled=!has;
+}
+function saveEditEvent(id){
+  if(!isAdmin())return;
+  let e=db.events.find(x=>x.id===id);
+  if(!e)return;
+  let name=document.getElementById('eeName').value.trim();
+  let date=document.getElementById('eeDate').value;
+  let days=Math.max(1,parseInt(document.getElementById('eeDays').value,10)||1);
+  let rate=+document.getElementById('eeRate').value;
+  let supRate=+document.getElementById('eeSupRate').value;
+  let hasTraining=document.getElementById('eeHasTraining').value==='yes';
+  let trainDays=hasTraining?Math.max(1,parseInt(document.getElementById('eeTrainDays')?.value,10)||1):0;
+  let trRate=hasTraining?(+document.getElementById('eeTrainRate').value||0):0;
+  let trSupRate=hasTraining?(+document.getElementById('eeTrainSupRate').value||0):0;
+  let status=document.getElementById('eeStatus').value;
+  if(!name||!date||isNaN(rate)||rate<0||isNaN(supRate)||supRate<0){alert('تحقق من صحة بيانات الفعالية والمبالغ.');return;}
+  e.name=name; e.date=date; e.durationDays=days; e.rate=rate; e.supervisorRate=supRate;
+  e.hasTraining=hasTraining; e.trainingDays=trainDays; e.trainingRate=trRate; e.trainingSupervisorRate=trSupRate; e.status=status;
+  save(); closeModal(); render();
+}
+function deleteEvent(id){
+  if(!isAdmin())return;
+  let e=db.events.find(x=>x.id===id);
+  if(!e)return;
+  if(!confirm('حذف فعالية "'+e.name+'" مع جميع سجلات الحضور والطلبات المرتبطة بها نهائياً؟'))return;
+  db.events=db.events.filter(x=>x.id!==id);
+  db.attendance=db.attendance.filter(a=>a.eventId!==id);
+  db.applications=db.applications.filter(a=>a.eventId!==id);
+  save(); render();
+}
+
+function openAddToEventModal(eventId){
+  if(!isAdmin())return;
+  const ev=db.events.find(x=>x.id===eventId);
+  if(!ev)return;
+  const sortedUsers=db.users.slice().sort((a,b)=>rolePriority(a.role)-rolePriority(b.role)||a.name.localeCompare(b.name,'ar'));
+  document.getElementById('modalRoot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <h3 style="margin-top:0">إضافة أشخاص مباشرة إلى فعالية: ${esc(ev.name)}</h3>
+    <p class="smalltxt">اختر مستخدماً لإضافته فوراً إلى الفعالية (قبول مباشر + إمكانية تسجيل حضوره تلقائياً في شيت الفعالية).</p>
+    <label>اختر المستخدم</label>
+    <select id="directUser">${sortedUsers.map(u=>`<option value="${u.id}">${esc(u.name)} — ${roleArabic(u.role)} (${esc(u.email)})</option>`).join('')}</select>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--white)"><input id="directCheckin" type="checkbox" style="width:auto" checked> تسجيل حضوره مباشرة في كشف/شيت الفعالية</label>
+    <div class="actions">
+      <button onclick="addDirectToEvent('${ev.id}')">إضافة للفعالية</button>
+      <button class="secondary" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div></div>`;
+}
+function addDirectToEvent(eventId){
+  if(!isAdmin())return;
+  const userId=document.getElementById('directUser').value;
+  const doCheckin=document.getElementById('directCheckin').checked;
+  const ev=db.events.find(x=>x.id===eventId);
+  const u=db.users.find(x=>x.id===userId);
+  if(!ev||!u)return;
+  let app=db.applications.find(a=>a.eventId===eventId&&a.userId===userId);
+  if(!app){
+    db.applications.push({id:'app-'+Date.now(),eventId,userId,status:'approved',at:new Date().toISOString(),reviewedBy:current.id,reviewedAt:new Date().toISOString()});
+  } else {
+    app.status='approved';
+  }
+  if(doCheckin && !db.attendance.some(a=>a.eventId===eventId&&a.userId===userId)){
+    db.attendance.push({id:'a-'+Date.now(),userId,eventId,at:new Date().toISOString(),by:current.id});
+  }
+  save();
+  closeModal();
+  alert('تمت إضافة '+u.name+' إلى فعالية "'+ev.name+'" بنجاح.');
+  render();
+}
+
+function allowedTabs(){
+  if(isAdmin())return ['dashboard','scan','events','applications','attendance','users','myqr'];
+  if(isSupervisor())return ['scan','events','users','myqr'];
+  return ['apply','myqr'];
+}
+
+function showApp(){
+  activeTab=allowedTabs()[0];
+  document.querySelector('#appView .grid').classList.toggle('hidden',!isAdmin());
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('appView').classList.remove('hidden');
+  document.getElementById('headerActions').classList.remove('hidden');
+  document.getElementById('who').textContent=current.name;
+  document.getElementById('roleLabel').textContent=roleArabic(current.role)+' ('+current.role+')';
+  renderTabs();render();
+}
+function logout(){stopScanner();closeModal();current=null;document.getElementById('appView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden');document.getElementById('headerActions').classList.add('hidden');}
+function renderTabs(){
+  const names={dashboard:'الرئيسية',scan:'مسح QR',events:'الفعاليات',applications:'طلبات الفعاليات',attendance:'الحضور والكشوف',users:isAdmin()?'المستخدمون':'صور المستخدمين',apply:'التقديم للفعاليات',myqr:'رمزي QR'};
+  document.getElementById('tabs').innerHTML=allowedTabs().map(id=>`<button class="${activeTab===id?'active':''}" onclick="stopScanner();activeTab='${id}';renderTabs();render()">${names[id]}</button>`).join('');
+}
+function calcTotalDue(){
+  let total=0;
+  db.events.forEach(ev=>{
+    const roster=ensureEventRoster(ev);
+    roster.forEach(uid=>{
+      total+=computeEventMemberRow(ev,uid).due;
+    });
+  });
+  return total;
+}
+function render(){
+  document.getElementById('statUsers').textContent=db.users.length;
+  document.getElementById('statEvents').textContent=db.events.length;
+  document.getElementById('statPending').textContent=db.applications.filter(a=>a.status==='pending').length;
+  document.getElementById('statDue').textContent=money(calcTotalDue());
+  let p=document.getElementById('panel');
+  if(!allowedTabs().includes(activeTab))activeTab=allowedTabs()[0];
+  ({myqr:myQrView,apply:applyView,dashboard:dashboard,scan:scanView,events:eventsView,applications:applicationsView,attendance:attendanceView,users:usersView}[activeTab])(p);
+}
+
+function myQrView(p){
+  p.innerHTML=`<div class="card" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:10px">${avatarHtml(current)}</div><h3>رمز الحضور الخاص بك</h3><p>${esc(current.name)} — ${esc(roleArabic(current.role))}<br><span class="muted">${esc(current.email)}</span></p><div id="myQr" class="qrbox" style="margin:12px auto"></div><p class="smalltxt">اعرض هذا الرمز للمشرف لتسجيل حضورك.</p></div>`;
+  let box=document.getElementById('myQr');
+  if(window.QRCode)new QRCode(box,{text:'FC:'+current.id,width:200,height:200});
+  else box.textContent='تعذر تحميل مولد QR';
+}
+
+function applyView(p){
+  let open=db.events.filter(e=>e.status==='مفتوحة');
+  p.innerHTML=`<div class="card"><h3>التقديم للفعاليات المتاحة</h3><p class="muted">اختر الفعالية واضغط تقديم ليتم مراجعة طلبك من قِبل الإدارة.</p><div class="tablewrap"><table><thead><tr><th>الفعالية</th><th>التاريخ</th><th>المبلغ اليومي</th><th>حالة الطلب</th><th>إجراء</th></tr></thead><tbody>${open.map(e=>{
+    let app=db.applications.find(a=>a.eventId===e.id&&a.userId===current.id);
+    let badge=app?(app.status==='approved'?'<span class="pill ok">مقبول</span>':app.status==='rejected'?'<span class="pill no">مرفوض</span>':'<span class="pill wait">قيد المراجعة</span>'):'<span class="pill">متاح للتقديم</span>';
+    let btn=app?'<span class="smalltxt">تم الإرسال</span>':`<button class="small" onclick="submitApplication('${e.id}')">تقديم للفعالية</button>`;
+    return `<tr><td>${esc(e.name)}</td><td>${esc(e.date)}</td><td>${money(getDueForRole(e,current.role))}</td><td>${badge}</td><td>${btn}</td></tr>`;
+  }).join('')||'<tr><td colspan="5">لا توجد فعاليات مفتوحة حالياً</td></tr>'}</tbody></table></div></div>`;
+}
+
+function submitApplication(eventId){
+  if(db.applications.some(a=>a.eventId===eventId&&a.userId===current.id)){alert('لقد قدّمت على هذه الفعالية مسبقاً.');return;}
+  db.applications.push({id:'app-'+Date.now(),eventId,userId:current.id,status:'pending',at:new Date().toISOString()});
+  save();
+  alert('تم إرسال طلبك بنجاح، بانتظار موافقة الأدمن أو السوبر أدمن.');
+  render();
+}
+
+function applicationsView(p){
+  if(!isAdmin()){p.innerHTML='<div class="card">لا تملك صلاحية مراجعة الطلبات.</div>';return;}
+  let rows=db.applications.slice().sort((a,b)=>{const ua=db.users.find(x=>x.id===a.userId)||{role:'User',name:''};const ub=db.users.find(x=>x.id===b.userId)||{role:'User',name:''};return rolePriority(ua.role)-rolePriority(ub.role)||new Date(b.at)-new Date(a.at);});
+  p.innerHTML=`<div class="card"><h3>طلبات التقديم للفعاليات</h3><p class="muted">يمكن للأدمن والسوبر أدمن قبول أو رفض أو حذف طلبات المستخدمين.</p><div class="tablewrap"><table><thead><tr><th>الصورة</th><th>المستخدم</th><th>الوظيفة</th><th>البريد</th><th>رقم الهوية</th><th>الجوال</th><th>الفعالية</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${rows.map(a=>{
+    let u=db.users.find(x=>x.id===a.userId)||{name:'مستخدم محذوف',role:'—',email:'—',nationalId:'—',phone:'—',photo:''};
+    let e=db.events.find(x=>x.id===a.eventId)||{name:'فعالية محذوفة'};
+    let badge=a.status==='approved'?'<span class="pill ok">مقبول</span>':a.status==='rejected'?'<span class="pill no">مرفوض</span>':'<span class="pill wait">قيد المراجعة</span>';
+    return `<tr><td>${avatarHtml(u)}</td><td>${esc(u.name)}</td><td>${esc(roleArabic(u.role))}</td><td>${esc(u.email)}</td><td>${esc(u.nationalId||'—')}</td><td>${esc(u.phone||'—')}</td><td>${esc(e.name)}</td><td>${time(a.at)}</td><td>${badge}</td><td style="white-space:nowrap">
+      <button class="small success" onclick="setAppStatus('${a.id}','approved')">قبول</button>
+      <button class="small danger" onclick="setAppStatus('${a.id}','rejected')">رفض</button>
+      <button class="small secondary" onclick="deleteApplication('${a.id}')">حذف</button>
+    </td></tr>`;
+  }).join('')||'<tr><td colspan="10">لا توجد طلبات تقديم حالياً</td></tr>'}</tbody></table></div></div>`;
+}
+
+function setAppStatus(appId,status){
+  if(!isAdmin())return;
+  let a=db.applications.find(x=>x.id===appId);
+  if(!a)return;
+  a.status=status; a.reviewedBy=current.id; a.reviewedAt=new Date().toISOString();
+  save(); render();
+}
+function deleteApplication(appId){
+  if(!isAdmin())return;
+  if(!confirm('حذف هذا الطلب؟'))return;
+  db.applications=db.applications.filter(x=>x.id!==appId);
+  save(); render();
+}
+
+function dashboard(p){
+  let due=db.users.slice().sort((a,b)=>rolePriority(a.role)-rolePriority(b.role)).map(u=>{
+    let count=0, total=0;
+    db.events.forEach(ev=>{
+      const r=computeEventMemberRow(ev,u.id);
+      count+=r.attendedDays.length+r.attendedTrainingDays.length;
+      total+=r.due;
+    });
+    return {u,count,total};
+  });
+  p.innerHTML=`<div class="card"><h3>ملخص النظام</h3><p class="muted">يُحسب المستحق لكل تسجيل حضور تلقائياً وفق مبلغ الوظيفة المحدد في الفعالية (المشرفين / المنظمين / الأدمن).</p><div class="tablewrap"><table><thead><tr><th>الصورة</th><th>المستخدم</th><th>الوظيفة</th><th>البريد الإلكتروني</th><th>الجوال</th><th>أيام الحضور</th><th>إجمالي المستحقات</th></tr></thead><tbody>${due.map(x=>`<tr><td>${avatarHtml(x.u)}</td><td>${esc(x.u.name)}</td><td>${esc(roleArabic(x.u.role))}</td><td>${esc(x.u.email)}</td><td>${esc(x.u.phone||'—')}</td><td>${x.count}</td><td>${money(x.total)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function eventsView(p){
+  let can=isAdmin();
+  p.innerHTML=`${can?`<div class="card"><h3>إنشاء فعالية</h3><div class="formgrid">
+  <div><label>اسم الفعالية</label><input id="evName" placeholder="اسم الفعالية"></div>
+  <div><label>تاريخ الفعالية</label><input id="evDate" type="date"></div>
+  <div><label>مدة الفعالية (عدد الأيام)</label><input id="evDays" type="number" min="1" max="60" value="1"></div>
+  <div><label>الحالة</label><select id="evStatus"><option>مفتوحة</option><option>مغلقة</option></select></div>
+  <div><label>مبلغ المنظمين / الأدمن لليوم (ريال)</label><input id="evRate" type="number" min="0" value="200"></div>
+  <div><label>مبلغ المشرفين لليوم (ريال)</label><input id="evSupRate" type="number" min="0" value="300"></div>
+  <div><label>أيام التدريب</label><select id="evHasTraining" onchange="toggleEvTrainingRates()"><option value="none">لا يوجد</option><option value="yes">يوجد أيام تدريب</option></select></div>
+  <div><label>عدد أيام التدريب</label><input id="evTrainDays" type="number" min="0" max="30" value="0" disabled></div>
+  <div><label>يومية التدريب للمنظمين (ريال)</label><input id="evTrainRate" type="number" min="0" value="100" disabled></div>
+  <div class="wide"><label>يومية التدريب للمشرفين (ريال)</label><input id="evTrainSupRate" type="number" min="0" value="100" disabled></div>
+</div><div class="actions"><button onclick="addEvent()">إضافة الفعالية</button></div></div>`:''}<div class="card" style="margin-top:15px"><h3>الفعاليات</h3><div class="tablewrap"><table><thead><tr><th>الفعالية</th><th>التاريخ</th><th>مبلغ المنظمين</th><th>مبلغ المشرفين</th><th>الحالة</th><th>الطلبات</th><th>الحضور</th>${can?'<th>إجراءات</th>':''}</tr></thead><tbody>${db.events.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.date)}</td><td>${money(e.rate)}</td><td>${money(e.supervisorRate!==undefined?e.supervisorRate:e.rate)}</td><td>${esc(e.status)}</td><td>${db.applications.filter(a=>a.eventId===e.id).length}</td><td>${ensureEventRoster(e).reduce((s,uid)=>{const r=computeEventMemberRow(e,uid);return s+(r.attendedDays.length>0||r.attendedTrainingDays.length>0?1:0);},0)}</td>${can?`<td style="white-space:nowrap"><button class="small success" onclick="openAddToEventModal('${e.id}')">إضافة أشخاص</button> <button class="small secondary" onclick="exportEventCSV('${e.id}')">شيت الإكسل</button> <button class="small" onclick="openEditEvent('${e.id}')">تعديل / مبالغ</button> <button class="small danger" onclick="deleteEvent('${e.id}')">حذف</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${can?8:7}">لا توجد فعاليات بعد</td></tr>`}</tbody></table></div></div>`;
+}
+function toggleEvTrainingRates(){
+  const has=document.getElementById('evHasTraining')?.value==='yes';
+  const d=document.getElementById('evTrainDays');
+  const r1=document.getElementById('evTrainRate');
+  const r2=document.getElementById('evTrainSupRate');
+  if(d){d.disabled=!has;if(has&&(!parseInt(d.value,10)||parseInt(d.value,10)<1))d.value=1;}
+  if(r1) r1.disabled=!has;
+  if(r2) r2.disabled=!has;
+}
+function addEvent(){
+  if(!isAdmin())return;
+  let name=document.getElementById('evName').value.trim();
+  let date=document.getElementById('evDate').value;
+  let days=Math.max(1,parseInt(document.getElementById('evDays').value,10)||1);
+  let rate=+document.getElementById('evRate').value;
+  let supRate=+document.getElementById('evSupRate').value;
+  let hasTraining=document.getElementById('evHasTraining').value==='yes';
+  let trainDays=hasTraining?Math.max(1,parseInt(document.getElementById('evTrainDays')?.value,10)||1):0;
+  let trainRate=hasTraining?(+document.getElementById('evTrainRate').value||0):0;
+  let trainSupRate=hasTraining?(+document.getElementById('evTrainSupRate').value||0):0;
+  if(!name||!date||rate<0||supRate<0||trainRate<0||trainSupRate<0){alert('أكمل بيانات الفعالية');return;}
+  const fixedRoster=db.users
+    .filter(u=>u.active!==false)
+    .slice()
+    .sort((a,b)=>rolePriority(a.role)-rolePriority(b.role)||a.name.localeCompare(b.name,'ar'))
+    .map(u=>u.id);
+  db.events.push({
+    id:'e-'+Date.now(),name,date,durationDays:days,
+    rate,supervisorRate:supRate,
+    hasTraining,trainingDays:trainDays,trainingRate:trainRate,trainingSupervisorRate:trainSupRate,
+    rosterUserIds:fixedRoster,
+    status:document.getElementById('evStatus').value
+  });
+  save();render();
+}
+
+function scanView(p){
+  let open=db.events.filter(e=>e.status==='مفتوحة');
+  p.innerHTML=`<div class="cols"><div class="card"><h3>تسجيل الحضور بالمسح</h3><label>اختر الفعالية</label><select id="scanEvent" onchange="populateScanDays()">${open.map(e=>`<option value="${e.id}">${esc(e.name)} — ${esc(e.date)} (${Math.max(1,parseInt(e.durationDays,10)||1)} أيام)</option>`).join('')}</select><label>اليوم / التدريب</label><select id="scanDay"></select><label>نوع التسجيل</label><select id="scanType"><option value="in">حضور</option><option value="out">انصراف</option></select><div class="actions"><button onclick="startScanner()">تشغيل الكاميرا</button><button class="secondary" onclick="stopScanner()">إيقاف الكاميرا</button></div><div id="reader"></div><p id="scanResult" class="muted">وجّه الكاميرا إلى QR الخاص بالمشارك.</p></div><div class="card"><h3>تسجيل يدوي احتياطي</h3><label>معرّف QR / المستخدم أو البريد</label><input id="manualId" placeholder="مثال: u-..."><div class="actions"><button onclick="manualCheckin()">تسجيل</button></div><p class="smalltxt">عند التحضير يُضاف الشخص تلقائياً إلى شيت الإكسل الخاص بهذه الفعالية بترتيب ثابت وتُسجّل أيامه اليومية والتدريب.</p></div></div>`;
+  populateScanDays();
+}
+function populateScanDays(){
+  const evId=document.getElementById('scanEvent')?.value;
+  const sel=document.getElementById('scanDay');
+  if(!sel)return;
+  const ev=db.events.find(e=>e.id===evId);
+  let opts='';
+  if(ev?.hasTraining){
+    getEventTrainingDates(ev).forEach(t=>{
+      opts+=`<option value="training-${t.trainNum}">${esc(t.fullLabel)}</option>`;
+    });
+  }
+  getEventDayDates(ev).forEach(d=>{
+    opts+=`<option value="day-${d.dayNum}">${esc(d.fullLabel)}</option>`;
+  });
+  sel.innerHTML=opts;
+}
+function startScanner(){
+  if(!window.Html5Qrcode){alert('تعذر تحميل مكتبة قارئ QR. تحقق من اتصال الإنترنت.');return;}
+  scanner=new Html5Qrcode('reader');
+  scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},text=>{let id=text.startsWith('FC:')?text.slice(3):text;checkin(id);},()=>{}).catch(e=>{document.getElementById('scanResult').textContent='تعذر تشغيل الكاميرا: '+e;});
+}
+function stopScanner(){if(scanner){scanner.stop().then(()=>scanner.clear()).catch(()=>{});scanner=null;}}
+function manualCheckin(){let id=document.getElementById('manualId').value.trim();checkin(id.startsWith('FC:')?id.slice(3):id);}
+function checkin(id){
+  if(!isSupervisor()&&!isAdmin())return;
+  let u=db.users.find(x=>(x.id===id||x.email.toLowerCase()===id.toLowerCase())&&x.active!==false);
+  let ev=db.events.find(x=>x.id===document.getElementById('scanEvent')?.value);
+  let out=document.getElementById('scanResult');
+  if(!u){if(out)out.textContent='لم يتم العثور على المستخدم.';return;}
+  if(!isAdmin()&&!['User','Organizer'].includes(u.role)){if(out)out.textContent='تحضير المشرفين والإداريين من صلاحية الأدمن فقط.';return;}
+  if(!ev){if(out)out.textContent='أنشئ أو اختر فعالية مفتوحة أولاً.';return;}
+  const dayKey=document.getElementById('scanDay')?.value||'day-1';
+  let rec=db.attendance.find(a=>a.userId===u.id&&a.eventId===ev.id),say=t=>{if(out)out.textContent=t;};
+  if(!rec){
+    rec={id:'a-'+Date.now(),userId:u.id,eventId:ev.id,at:new Date().toISOString(),by:current.id,days:[],training:false};
+    db.attendance.push(rec);
+  }
+  if(!Array.isArray(rec.days)) rec.days=[];
+  if(document.getElementById('scanType').value==='out'){
+    if(rec.out)return say('الانصراف مسجل مسبقاً.');
+    rec.out=new Date().toISOString();rec.outBy=current.id;save();
+    return say('تم تسجيل انصراف '+u.name+' الساعة '+time(rec.out));
+  }
+  const todayIso=new Date().toISOString().slice(0,10);
+  if(dayKey.startsWith('training')){
+    const tNum=parseInt(dayKey.replace('training-',''),10)||1;
+    if(!Array.isArray(rec.trainingDays)) rec.trainingDays=[];
+    if(!rec.trainingDays.includes(tNum)) rec.trainingDays.push(tNum);
+    if(!rec.trainingDayDates||typeof rec.trainingDayDates!=='object') rec.trainingDayDates={};
+    rec.trainingDayDates[String(tNum)]=todayIso;
+    rec.training=true;
+    save();say('تم تسجيل حضور التدريب '+tNum+' لـ '+u.name+' ('+roleArabic(u.role)+')');renderStatsOnly();return;
+  }
+  const dayNum=parseInt(dayKey.replace('day-',''),10)||1;
+  if(!rec.days.includes(dayNum)) rec.days.push(dayNum);
+  if(!rec.dayDates||typeof rec.dayDates!=='object') rec.dayDates={};
+  rec.dayDates[String(dayNum)]=todayIso;
+  save();say('تم تسجيل حضور '+u.name+' بتاريخ '+formatShortDate(new Date())+' ('+roleArabic(u.role)+')');renderStatsOnly();
+}
+function renderStatsOnly(){
+  document.getElementById('statDue').textContent=money(calcTotalDue());
+}
+
+function attendanceView(p){
+  let evs=db.events;
+  p.innerHTML=`<div class="card">
+    <div class="topline">
+      <div><h3>كشوف الحضور لكل فعالية على حدة</h3><p class="smalltxt">ترتيب الأسماء ثابت · حضور يومي حسب مدة الفعالية · أيام التدريب · صيغ A1 متوافقة مع Excel و Google Sheets.</p></div>
+      <div class="actions" style="flex:1;justify-content:flex-end;min-width:280px">
+        <input id="searchSheetName" placeholder="بحث بالاسم في الشيت..." oninput="renderAttendanceTable()" style="max-width:240px">
+        <select id="filterEvent" onchange="renderAttendanceTable()" style="max-width:240px"><option value="all">عرض كل الفعاليات</option>${evs.map(e=>`<option value="${e.id}">${esc(e.name)} — ${esc(e.date)}</option>`).join('')}</select>
+        <button onclick="exportSelectedEventCSV()">تصدير شيت الإكسل للفعالية المختارة</button>
+      </div>
+    </div>
+    <div id="attendanceTable"></div>
+  </div>`;
+  renderAttendanceTable();
+}
+
+function ensureEventRoster(ev){
+  if(!ev)return [];
+  if(!Array.isArray(ev.rosterUserIds)||!ev.rosterUserIds.length){
+    ev.rosterUserIds=db.users
+      .filter(u=>u.active!==false)
+      .slice()
+      .sort((a,b)=>rolePriority(a.role)-rolePriority(b.role)||a.name.localeCompare(b.name,'ar'))
+      .map(u=>u.id);
+  }
+  const extraIds=[
+    ...db.attendance.filter(a=>a.eventId===ev.id).map(a=>a.userId),
+    ...db.applications.filter(a=>a.eventId===ev.id&&a.status==='approved').map(a=>a.userId)
+  ];
+  extraIds.forEach(uid=>{ if(!ev.rosterUserIds.includes(uid)) ev.rosterUserIds.push(uid); });
+  ev.rosterUserIds=ev.rosterUserIds.slice().sort((idA,idB)=>{
+    const uA=db.users.find(x=>x.id===idA)||{role:'User',name:''};
+    const uB=db.users.find(x=>x.id===idB)||{role:'User',name:''};
+    return rolePriority(uA.role)-rolePriority(uB.role)||String(uA.name||'').localeCompare(String(uB.name||''),'ar');
+  });
+  return ev.rosterUserIds;
+}
+
+function getTrainingRateForRole(ev,role){
+  if(!ev||!ev.hasTraining) return 0;
+  if(role==='Supervisor') return ev.trainingSupervisorRate!==undefined?Number(ev.trainingSupervisorRate)||0:Number(ev.trainingRate)||0;
+  return Number(ev.trainingRate)||0;
+}
+
+function computeEventMemberRow(ev,userId){
+  const u=db.users.find(x=>x.id===userId)||{id:userId,name:'مستخدم محذوف',role:'User',nationalId:'—',phone:'—',photo:''};
+  const totalDays=Math.max(1,parseInt(ev?.durationDays,10)||1);
+  const totalTrainingDays=ev?.hasTraining ? Math.max(1,parseInt(ev.trainingDays,10)||1) : 0;
+  const rec=db.attendance.find(a=>a.eventId===ev?.id&&a.userId===userId)||null;
+  let attendedDays=[];
+  let absentDays=[];
+  let attendedTrainingDays=[];
+  let absentTrainingDays=[];
+  if(rec){
+    if(Array.isArray(rec.days)) attendedDays=[...new Set(rec.days.filter(d=>d>=1&&d<=totalDays))].sort((a,b)=>a-b);
+    else if(rec.at) attendedDays=[1];
+    if(Array.isArray(rec.absentDays)) absentDays=[...new Set(rec.absentDays.filter(d=>d>=1&&d<=totalDays))].sort((a,b)=>a-b);
+    if(totalTrainingDays>0){
+      if(Array.isArray(rec.trainingDays)) attendedTrainingDays=[...new Set(rec.trainingDays.filter(d=>d>=1&&d<=totalTrainingDays))].sort((a,b)=>a-b);
+      else if(rec.training===true||rec.type==='training') attendedTrainingDays=[1];
+      if(Array.isArray(rec.trainingAbsentDays)) absentTrainingDays=[...new Set(rec.trainingAbsentDays.filter(d=>d>=1&&d<=totalTrainingDays))].sort((a,b)=>a-b);
+      else if(rec.trainingAbsent===true) absentTrainingDays=[1];
+    }
+  }
+  const hasTraining=attendedTrainingDays.length>0;
+  const trainingAbsent=absentTrainingDays.length>0;
+  const dayDateLabels=[];
+  const dayStatuses=[];
+  for(let d=1;d<=totalDays;d++){
+    const lbl=getAttendanceDateLabel(rec,d,ev);
+    dayDateLabels.push(lbl);
+    if(attendedDays.includes(d)) dayStatuses.push(lbl);
+    else if(absentDays.includes(d)) dayStatuses.push('غياب');
+    else dayStatuses.push('—');
+  }
+  const trainingDateLabels=[];
+  const trainingStatuses=[];
+  for(let t=1;t<=totalTrainingDays;t++){
+    const lbl=`تدريب ${t}`;
+    trainingDateLabels.push(lbl);
+    if(attendedTrainingDays.includes(t)) trainingStatuses.push(lbl);
+    else if(absentTrainingDays.includes(t)) trainingStatuses.push('غياب');
+    else trainingStatuses.push('—');
+  }
+  const trainingStatus=totalTrainingDays>0 ? (hasTraining?`تدريب (${attendedTrainingDays.length}/${totalTrainingDays})`:(trainingAbsent?'غياب':'—')) : 'لا يوجد';
+  const absentAll = attendedDays.length===0 && absentDays.length>0 && (totalTrainingDays===0 || !hasTraining);
+  const ratePerDay=getDueForRole(ev,u.role);
+  const trainRatePerDay=getTrainingRateForRole(ev,u.role);
+  const trainDue=attendedTrainingDays.length*trainRatePerDay;
+  const due=(attendedDays.length*ratePerDay)+trainDue;
+  return {u,ev,rec,totalDays,totalTrainingDays,attendedDays,absentDays,attendedTrainingDays,absentTrainingDays,dayDateLabels,trainingDateLabels,dayStatuses,trainingStatuses,hasTraining,trainingAbsent,trainingStatus,absentAll,due};
+}
+
+function buildSortedEventRows(eventId){
+  const ev=db.events.find(e=>e.id===eventId);
+  if(!ev)return [];
+  const roster=ensureEventRoster(ev);
+  return roster.map(uid=>computeEventMemberRow(ev,uid));
+}
+
+function autoMarkAbsencesForEvent(eventId){
+  if(!isAdmin())return;
+  const ev=db.events.find(e=>e.id===eventId);
+  if(!ev)return;
+  const rows=buildSortedEventRows(eventId);
+  const absentNames=rows.filter(r=>r.absentAll).map(r=>r.u.name);
+  alert(absentNames.length
+    ? 'تم اعتماد التغييب التلقائي ('+absentNames.length+') للأشخاص الذين لم يحضروا أي يوم:\n'+absentNames.join('، ')
+    : 'جميع الأسماء في الكشف لديهم حضور يوم واحد على الأقل أو تدريب.');
+  renderAttendanceTable();
+}
+
+function toggleDayAttendance(eventId,userId,dayNum){
+  if(!isAdmin()&&!isSupervisor())return;
+  const ev=db.events.find(e=>e.id===eventId);
+  if(!ev)return;
+  let rec=db.attendance.find(a=>a.eventId===eventId&&a.userId===userId);
+  if(!rec){
+    rec={id:'a-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),userId,eventId,at:new Date().toISOString(),by:current.id,days:[],absentDays:[],training:false,trainingAbsent:false};
+    db.attendance.push(rec);
+  }
+  if(!Array.isArray(rec.days)) rec.days=[];
+  if(!Array.isArray(rec.absentDays)) rec.absentDays=[];
+  const isPresent=rec.days.includes(dayNum);
+  const isAbsent=rec.absentDays.includes(dayNum);
+  if(!rec.dayDates||typeof rec.dayDates!=='object') rec.dayDates={};
+  const dayMeta=getEventDayDates(ev)[dayNum-1];
+  const defaultIso=dayMeta?.dateObj?`${dayMeta.dateObj.getFullYear()}-${String(dayMeta.dateObj.getMonth()+1).padStart(2,'0')}-${String(dayMeta.dateObj.getDate()).padStart(2,'0')}`:new Date().toISOString().slice(0,10);
+  if(!isPresent && !isAbsent){
+    rec.days.push(dayNum);
+    rec.dayDates[String(dayNum)]=defaultIso;
+  } else if(isPresent){
+    rec.days=rec.days.filter(d=>d!==dayNum);
+    rec.absentDays.push(dayNum);
+  } else {
+    rec.absentDays=rec.absentDays.filter(d=>d!==dayNum);
+  }
+  save(); renderAttendanceTable(); renderStatsOnly();
+}
+function toggleTrainingAttendance(eventId,userId,trainDayNum=1){
+  if(!isAdmin()&&!isSupervisor())return;
+  const ev=db.events.find(e=>e.id===eventId);
+  if(!ev||!ev.hasTraining)return;
+  let rec=db.attendance.find(a=>a.eventId===eventId&&a.userId===userId);
+  if(!rec){
+    rec={id:'a-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),userId,eventId,at:new Date().toISOString(),by:current.id,days:[],absentDays:[],trainingDays:[trainDayNum],trainingAbsentDays:[],training:true,trainingAbsent:false};
+    db.attendance.push(rec);
+  } else {
+    if(!Array.isArray(rec.trainingDays)) rec.trainingDays=rec.training?[1]:[];
+    if(!Array.isArray(rec.trainingAbsentDays)) rec.trainingAbsentDays=rec.trainingAbsent?[1]:[];
+    const isPresent=rec.trainingDays.includes(trainDayNum);
+    const isAbsent=rec.trainingAbsentDays.includes(trainDayNum);
+    if(!rec.trainingDayDates||typeof rec.trainingDayDates!=='object') rec.trainingDayDates={};
+    const trMeta=getEventTrainingDates(ev)[trainDayNum-1];
+    const defaultTrIso=trMeta?.dateObj?`${trMeta.dateObj.getFullYear()}-${String(trMeta.dateObj.getMonth()+1).padStart(2,'0')}-${String(trMeta.dateObj.getDate()).padStart(2,'0')}`:new Date().toISOString().slice(0,10);
+    if(!isPresent && !isAbsent){
+      rec.trainingDays.push(trainDayNum);
+      rec.trainingDayDates[String(trainDayNum)]=defaultTrIso;
+    } else if(isPresent){
+      rec.trainingDays=rec.trainingDays.filter(d=>d!==trainDayNum);
+      rec.trainingAbsentDays.push(trainDayNum);
+    } else {
+      rec.trainingAbsentDays=rec.trainingAbsentDays.filter(d=>d!==trainDayNum);
+    }
+    rec.training=rec.trainingDays.length>0;
+    rec.trainingAbsent=rec.trainingAbsentDays.length>0;
+  }
+  save(); renderAttendanceTable(); renderStatsOnly();
+}
+function renderAttendanceTable(){
+  let f=document.getElementById('filterEvent')?.value||'all';
+  const q=(document.getElementById('searchSheetName')?.value||'').trim().toLowerCase();
+  const targetEvents = f==='all' ? db.events : db.events.filter(e=>e.id===f);
+  if(!targetEvents.length){
+    document.getElementById('attendanceTable').innerHTML='<p class="muted">لا توجد فعاليات بعد.</p>';
+    return;
+  }
+  const can=isAdmin();
+  document.getElementById('attendanceTable').innerHTML = targetEvents.map(ev=>{
+    const totalDays=Math.max(1,parseInt(ev.durationDays,10)||1);
+    const allRows=buildSortedEventRows(ev.id);
+    const rows=q ? allRows.filter(r=>String(r.u.name||'').toLowerCase().includes(q)||String(r.u.phone||'').toLowerCase().includes(q)) : allRows;
+    const totalDue=rows.reduce((s,r)=>s+r.due,0);
+    const absentCount=rows.filter(r=>r.absentAll).length;
+    const dayDatesMeta=getEventDayDates(ev);
+    const dayHeaders=dayDatesMeta.map(d=>`<th>${esc(d.label)}</th>`).join('');
+    const totalTrainingDays=ev.hasTraining?Math.max(1,parseInt(ev.trainingDays,10)||1):0;
+    const trDatesMeta=getEventTrainingDates(ev);
+    const trainHeader=totalTrainingDays>0
+      ? trDatesMeta.map(t=>`<th>${esc(t.label)}</th>`).join('')
+      : '<th>التدريب</th>';
+    return `<div class="card" style="margin-top:15px">
+      <div class="topline">
+        <div>
+          <h3 style="margin:0">${esc(ev.name)} <span class="smalltxt">(${esc(ev.date)} · ${totalDays} أيام · ${ev.hasTraining?'يوجد تدريب':'لا يوجد تدريب'})</span></h3>
+          <span class="smalltxt">الأسماء: ${rows.length} · غياب كامل (تلقائي): ${absentCount} · إجمالي المستحق: ${money(totalDue)}</span>
+        </div>
+        <div class="actions">
+          ${can?`<button class="small success" onclick="openAddToEventModal('${ev.id}')">إضافة أشخاص</button> <button class="small secondary" onclick="autoMarkAbsencesForEvent('${ev.id}')">تغييب تلقائي</button>`:''}
+          <button class="small" onclick="exportEventCSV('${ev.id}')">تصدير شيت الإكسل (.xls)</button>
+        </div>
+      </div>
+      <div class="tablewrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>NO</th><th>الصورة</th><th>الاسم</th><th>الوظيفة</th>${dayHeaders}${trainHeader}<th>عدد أيام الحضور</th>${totalTrainingDays>0?'<th>عدد أيام التدريب</th>':''}<th>المبلغ المستحق</th><th>رقم الجوال</th><th>التوقيع</th>${can?'<th>إجراء</th>':''}</tr></thead>
+          <tbody>
+            ${rows.map((r,i)=>{
+              const dayCells=Array.from({length:totalDays},(_,dIdx)=>{
+                const dNum=dIdx+1;
+                const st=r.dayStatuses[dIdx];
+                const cls=st==='غياب'?'danger':(st==='—'?'secondary':'success');
+                return `<td><button class="small ${cls}" onclick="toggleDayAttendance('${ev.id}','${r.u.id}',${dNum})">${st}</button></td>`;
+              }).join('');
+              const trainCell=totalTrainingDays>0
+                ? Array.from({length:totalTrainingDays},(_,tIdx)=>{
+                    const tNum=tIdx+1;
+                    const st=r.trainingStatuses[tIdx];
+                    const cls=st==='غياب'?'danger':(st==='—'?'secondary':'success');
+                    return `<td><button class="small ${cls}" onclick="toggleTrainingAttendance('${ev.id}','${r.u.id}',${tNum})">${st}</button></td>`;
+                  }).join('')
+                : `<td><span class="pill">لا يوجد</span></td>`;
+              return `<tr style="${r.absentAll?'background:rgba(255,100,116,.07)':''}">
+              <td>${i+1}</td>
+              <td>${avatarHtml(r.u)}</td>
+              <td>${esc(r.u.name)}</td>
+              <td><span class="pill ${rolePriority(r.u.role)===1?'adm':rolePriority(r.u.role)===2?'sup':''}">${esc(roleArabic(r.u.role))}</span></td>
+              ${dayCells}
+              ${trainCell}
+              <td>${r.attendedDays.length} / ${totalDays}</td>
+              ${totalTrainingDays>0?`<td>${r.attendedTrainingDays.length} / ${totalTrainingDays}</td>`:''}
+              <td>${money(r.due)}</td>
+              <td>${esc(r.u.phone||'—')}</td>
+              <td></td>
+              ${can?`<td>${r.rec?`<button class="small danger" onclick="deleteAttendance('${r.rec.id}')">حذف</button>`:'<span class="smalltxt">غياب تلقائي</span>'}</td>`:''}
+            </tr>`;
+            }).join('') || `<tr><td colspan="${can?10+totalDays+totalTrainingDays:9+totalDays+totalTrainingDays}">لا توجد نتائج مطابقة للبحث</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteAttendance(id){
+  if(!isAdmin())return;
+  if(!confirm('حذف سجل الحضور هذا نهائياً؟'))return;
+  db.attendance=db.attendance.filter(a=>a.id!==id);
+  save(); render();
+}
+
+function exportSelectedEventCSV(){
+  const f=document.getElementById('filterEvent')?.value||'all';
+  if(f==='all'){
+    if(!db.events.length){alert('لا توجد فعاليات للتصدير.');return;}
+    db.events.forEach((ev,idx)=>setTimeout(()=>exportEventCSV(ev.id),idx*300));
+    return;
+  }
+  exportEventCSV(f);
+}
+
+function exportEventCSV(eventId){
+  const ev=db.events.find(e=>e.id===eventId);
+  if(!ev)return;
+  const totalDays=Math.max(1,parseInt(ev.durationDays,10)||1);
+  const rows=buildSortedEventRows(eventId);
+  const totalDue=rows.reduce((s,r)=>s+r.due,0);
+  const escXml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const totalTrainingDays=ev.hasTraining ? Math.max(1,parseInt(ev.trainingDays,10)||1) : 0;
+  let colCursor=3;
+  const firstDayCol=colCursor+1;
+  colCursor+=totalDays;
+  const firstTrainCol=totalTrainingDays>0 ? colCursor+1 : 0;
+  colCursor+=totalTrainingDays;
+  const daysCountCol=colCursor+1;
+  colCursor+=1;
+  const trainCountCol=totalTrainingDays>0 ? colCursor+1 : 0;
+  if(totalTrainingDays>0) colCursor+=1;
+  const dueColIndex=colCursor+1;
+  const phoneCol=dueColIndex+1;
+  const signCol=dueColIndex+2;
+  const mainColCount=signCol;
+  const spacerCol=mainColCount+1;
+  const miniCol=mainColCount+2;
+  const totalExpandedCols=miniCol;
+
+  const dataStartRow=3;
+  const dataEndRow=rows.length>0 ? (dataStartRow+rows.length-1) : dataStartRow;
+  const totalRow=dataEndRow+1;
+
+  const dayColsXml=Array.from({length:totalDays},()=>'<Column ss:Width="105"/>').join('');
+  const trainColsXml=Array.from({length:totalTrainingDays},()=>'<Column ss:Width="105"/>').join('');
+  const dayDatesMeta=getEventDayDates(ev);
+  const trDatesMeta=getEventTrainingDates(ev);
+  const dayHeadersXml=dayDatesMeta.map(d=>`<Cell ss:StyleID="Header"><Data ss:Type="String">${escXml(d.label)}</Data></Cell>`).join('');
+  const trainHeadersXml=totalTrainingDays>0
+    ? trDatesMeta.map(t=>`<Cell ss:StyleID="Header"><Data ss:Type="String">${escXml(t.label)}</Data></Cell>`).join('')
+    : `<Cell ss:StyleID="Header"><Data ss:Type="String">التدريب</Data></Cell>`;
+
+  const xmlRows=rows.map((r,i)=>{
+    const alt=i%2===1?'Alt':'';
+    const dayCellsXml=r.dayStatuses.map(st=>{
+      const styleId=st==='غياب'?'Absent':(st==='—'?'Unset':'Present');
+      return `<Cell ss:StyleID="${styleId}"><Data ss:Type="String">${escXml(st)}</Data></Cell>`;
+    }).join('');
+    const trainCellsXml=totalTrainingDays>0
+      ? r.trainingStatuses.map(st=>{
+          const styleId=st==='غياب'?'Absent':(st==='—'?'Unset':'Present');
+          return `<Cell ss:StyleID="${styleId}"><Data ss:Type="String">${escXml(st)}</Data></Cell>`;
+        }).join('')
+      : `<Cell ss:StyleID="Unset"><Data ss:Type="String">لا يوجد</Data></Cell>`;
+    const daysCount=r.attendedDays.length;
+    const trainCount=r.attendedTrainingDays.length;
+    const ratePerDay=getDueForRole(ev,r.u.role);
+    const trainRatePerDay=getTrainingRateForRole(ev,r.u.role);
+    const rowNum=dataStartRow+i;
+    const colLetter=n=>{let s='',x=n;while(x>0){x--;s=String.fromCharCode(65+(x%26))+s;x=Math.floor(x/26);}return s;};
+    const dayCellsA1=r.dayStatuses.map((st,dIdx)=>st!=='غياب'&&st!=='—'?`${colLetter(firstDayCol+dIdx)}${rowNum}`:null).filter(Boolean);
+    const daysFormula=dayCellsA1.length?`=${dayCellsA1.map(ref=>`IF(${ref}=&quot;&quot;,0,IF(${ref}=&quot;غياب&quot;,0,1))`).join('+')}`:'=0';
+    let trainCountCellXml='';
+    let dueFormula=`=${colLetter(daysCountCol)}${rowNum}*${ratePerDay}`;
+    if(totalTrainingDays>0){
+      const trRangeA1=`${colLetter(firstTrainCol)}${rowNum}:${colLetter(firstTrainCol+totalTrainingDays-1)}${rowNum}`;
+      const trFormula=`=COUNTIF(${trRangeA1},&quot;تدريب *&quot;)`;
+      trainCountCellXml=`<Cell ss:StyleID="Num${alt}" ss:Formula="${trFormula}"><Data ss:Type="Number">${trainCount}</Data></Cell>`;
+      dueFormula=`=(${colLetter(daysCountCol)}${rowNum}*${ratePerDay})+(${colLetter(trainCountCol)}${rowNum}*${trainRatePerDay})`;
+    }
+    return `
+      <Row ss:AutoFitHeight="1" ss:Height="24">
+        <Cell ss:StyleID="Num${alt}"><Data ss:Type="Number">${i+1}</Data></Cell>
+        <Cell ss:StyleID="Text${alt}"><Data ss:Type="String">${escXml(r.u.name)}</Data></Cell>
+        <Cell ss:StyleID="Center${alt}"><Data ss:Type="String">${escXml(roleArabic(r.u.role))}</Data></Cell>
+        ${dayCellsXml}
+        ${trainCellsXml}
+        <Cell ss:StyleID="Num${alt}" ss:Formula="${daysFormula}"><Data ss:Type="Number">${daysCount}</Data></Cell>
+        ${trainCountCellXml}
+        <Cell ss:StyleID="Money${alt}" ss:Formula="${dueFormula}"><Data ss:Type="Number">${Number(r.due)||0}</Data></Cell>
+        <Cell ss:StyleID="Center${alt}"><Data ss:Type="String">${escXml(r.u.phone||'—')}</Data></Cell>
+        <Cell ss:StyleID="Center${alt}"><Data ss:Type="String"></Data></Cell>
+        <Cell ss:Index="${spacerCol}"><Data ss:Type="String"></Data></Cell>
+        <Cell ss:Index="${miniCol}" ss:StyleID="Text${alt}"><Data ss:Type="String">${escXml(r.u.name)}</Data></Cell>
+      </Row>`;
+  }).join('');
+
+  const dueColLetter=(()=>{let s='',x=dueColIndex;while(x>0){x--;s=String.fromCharCode(65+(x%26))+s;x=Math.floor(x/26);}return s;})();
+  const totalFormula=rows.length>0?` ss:Formula="=SUM(${dueColLetter}${dataStartRow}:${dueColLetter}${dataEndRow})"`:'';
+  const beforeDueMerge=dueColIndex-2;
+  const afterDueMerge=mainColCount-dueColIndex-1;
+
+  const workbookXml=`<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Color="#0F172A"/></Style>
+    <Style ss:ID="Banner"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="15" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0B192C" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#08A9EF"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/></Borders></Style>
+    <Style ss:ID="Header"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E3A5F" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F172A"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#08A9EF"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#334155"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#334155"/></Borders></Style>
+    <Style ss:ID="SideBanner"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="12" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0F4C81" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#35C5FF"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/></Borders></Style>
+    <Style ss:ID="Text"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="TextAlt"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11"/><Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="Center"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="CenterAlt"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11"/><Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="Present"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Bold="1" ss:Color="#065F46"/><Interior ss:Color="#D1FAE5" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="Absent"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Bold="1" ss:Color="#991B1B"/><Interior ss:Color="#FEE2E2" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="Unset"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Color="#64748B"/><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="Num"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><NumberFormat ss:Format="0"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="NumAlt"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11"/><Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/><NumberFormat ss:Format="0"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="Money"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Bold="1"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="MoneyAlt"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="11" ss:Bold="1"/><Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#64748B"/></Borders></Style>
+    <Style ss:ID="TotalLabel"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="12" ss:Bold="1"/><Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Double" ss:Weight="3" ss:Color="#0F172A"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94A3B8"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94A3B8"/></Borders></Style>
+    <Style ss:ID="TotalMoney"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" x:CharSet="178" ss:Size="12" ss:Bold="1" ss:Color="#0B192C"/><Interior ss:Color="#BAE6FD" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Borders><Border ss:Position="Top" ss:LineStyle="Double" ss:Weight="3" ss:Color="#0F172A"/><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0284C7"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0284C7"/></Borders></Style>
+  </Styles>
+  <Worksheet ss:Name="${escXml(String(ev.name||'الفعالية').slice(0,28))}" ss:RightToLeft="1">
+    <Table ss:ExpandedColumnCount="${totalExpandedCols}" ss:ExpandedRowCount="${totalRow}" x:FullColumns="1" x:FullRows="1">
+      <Column ss:Width="52"/><Column ss:Width="195"/><Column ss:Width="110"/>${dayColsXml}${trainColsXml}<Column ss:Width="125"/>${totalTrainingDays>0?'<Column ss:Width="125"/>':''}<Column ss:Width="125"/><Column ss:Width="125"/><Column ss:Width="120"/><Column ss:Width="30"/><Column ss:Width="195"/>
+      <Row ss:AutoFitHeight="0" ss:Height="36">
+        <Cell ss:MergeAcross="${mainColCount-1}" ss:StyleID="Banner"><Data ss:Type="String">${escXml(ev.name)} — ${escXml(ev.date)} (${totalDays} أيام فعالية · ${totalTrainingDays} أيام تدريب)</Data></Cell>
+        <Cell ss:Index="${miniCol}" ss:StyleID="SideBanner"><Data ss:Type="String">بحث بالاسم</Data></Cell>
+      </Row>
+      <Row ss:AutoFitHeight="0" ss:Height="28">
+        <Cell ss:StyleID="Header"><Data ss:Type="String">NO</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">الاسم</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">الوظيفة</Data></Cell>
+        ${dayHeadersXml}
+        ${trainHeadersXml}
+        <Cell ss:StyleID="Header"><Data ss:Type="String">عدد ايام الحضور</Data></Cell>
+        ${totalTrainingDays>0?'<Cell ss:StyleID="Header"><Data ss:Type="String">عدد ايام التدريب</Data></Cell>':''}
+        <Cell ss:StyleID="Header"><Data ss:Type="String">المبلغ المستحق</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">رقم الجوال</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">التوقيع</Data></Cell>
+        <Cell ss:Index="${spacerCol}"><Data ss:Type="String"></Data></Cell>
+        <Cell ss:Index="${miniCol}" ss:StyleID="Header"><Data ss:Type="String">الاسم</Data></Cell>
+      </Row>${xmlRows}
+      <Row ss:AutoFitHeight="0" ss:Height="28">
+        <Cell ss:MergeAcross="${beforeDueMerge}" ss:StyleID="TotalLabel"><Data ss:Type="String">المجموع</Data></Cell>
+        <Cell ss:StyleID="TotalMoney"${totalFormula}><Data ss:Type="Number">${totalDue}</Data></Cell>
+        ${afterDueMerge>0?`<Cell ss:MergeAcross="${afterDueMerge}" ss:StyleID="TotalLabel"><Data ss:Type="String"></Data></Cell>`:''}
+      </Row>
+    </Table>
+    <AutoFilter x:Range="R2C1:R${dataEndRow}C${mainColCount}" xmlns="urn:schemas-microsoft-com:office:excel"/>
+    <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+      <ShowGridLines/>
+      <PageSetup><Layout x:Orientation="Landscape"/></PageSetup>
+      <FreezePanes/><FrozenNoSplit/><SplitHorizontal>2</SplitHorizontal><TopRowBottomPane>2</TopRowBottomPane><ActivePane>2</ActivePane>
+    </WorksheetOptions>
+  </Worksheet>
+</Workbook>`;
+
+  const safeName=String(ev.name||'الفعالية').trim().replace(/[\/:*?"<>|]/g,'-');
+  const blob=new Blob([workbookXml],{type:'application/vnd.ms-excel;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=safeName+'.xls';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function usersView(p){
+  const canAdm=isAdmin();
+  const sortedUsers=db.users.slice().sort((a,b)=>rolePriority(a.role)-rolePriority(b.role)||a.name.localeCompare(b.name,'ar'));
+  if(!canAdm){
+    p.innerHTML=`<div class="card"><h3>دليل وصور المستخدمين</h3><p class="muted">يمكنك الضغط على أي صورة لعرضها بالحجم الكامل.</p><div class="tablewrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>الوظيفة</th><th>رقم الجوال</th><th>الحالة</th></tr></thead><tbody>${sortedUsers.map(u=>`<tr><td>${avatarHtml(u)}</td><td>${esc(u.name)}</td><td>${esc(roleArabic(u.role))}</td><td>${esc(u.phone||'—')}</td><td>${u.active===false?'<span class="pill no">موقوف</span>':'<span class="pill ok">نشط</span>'}</td></tr>`).join('')}</tbody></table></div></div>`;
+    return;
+  }
+  const roleOptions = isOwner()
+    ? ['Super Admin','Admin','Supervisor','Organizer','User']
+    : ['Supervisor','Organizer','User'];
+  p.innerHTML=`<div class="cols"><div class="card"><h3>إضافة مستخدم / مشرف / أدمن${isOwner()?' / سوبر أدمن':''}</h3><div class="formgrid"><div class="wide"><label>الاسم</label><input id="uName"></div><div><label>البريد الإلكتروني</label><input id="uEmail" type="email"></div><div><label>كلمة المرور</label><input id="uPass" type="password"></div><div><label>رقم الهوية</label><input id="uNid"></div><div><label>رقم الجوال</label><input id="uPhone"></div><div><label>الصورة الشخصية</label><input id="uPhoto" type="file" accept="image/*"></div><div><label>الصلاحية</label><select id="uRole">${roleOptions.map(r=>`<option value="${r}">${roleArabic(r)} (${r})</option>`).join('')}</select></div></div><div class="actions"><button onclick="addUser()">حفظ المستخدم</button></div></div><div class="card"><h3>QR للمستخدم</h3><label>اختر مستخدماً</label><select id="qrUser" onchange="showQR()">${sortedUsers.map(u=>`<option value="${u.id}">${esc(u.name)} — ${roleArabic(u.role)}</option>`).join('')}</select><div id="qrCanvas" class="qrbox" style="margin-top:12px"></div><p class="smalltxt">هذا الرمز يحتوي على معرّف داخلي للمستخدم.</p><button class="secondary" onclick="downloadQR()">تنزيل QR</button></div></div>
+  <div class="card" style="margin-top:15px"><h3>قائمة المستخدمين الكاملة والصلاحيات</h3><p class="muted">اضغط على صورة أي مستخدم لعرضها بالحجم الكامل. السوبر أدمن فقط يمكنه إضافة أو تعديل سوبر أدمن آخر.</p><div class="tablewrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>البريد الإلكتروني</th><th>كلمة المرور</th><th>رقم الهوية</th><th>رقم الجوال</th><th>الوظيفة</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${sortedUsers.map(u=>`<tr><td>${avatarHtml(u)}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td><code>${esc(u.password)}</code></td><td>${esc(u.nationalId||'—')}</td><td>${esc(u.phone||'—')}</td><td>${esc(roleArabic(u.role))}</td><td>${u.active===false?'<span class="pill no">موقوف</span>':'<span class="pill ok">نشط</span>'}</td><td style="white-space:nowrap">
+    ${canEditUser(u)?`<button class="small" onclick="openEditUser('${u.id}')">تعديل</button>`:''}
+    ${canManage(u)?`<button class="small secondary" onclick="toggleUser('${u.id}')">${u.active===false?'تفعيل/قبول':'إيقاف'}</button> <button class="small danger" onclick="deleteUser('${u.id}')">حذف</button>`:(u.id==='u-owner'?'<span class="smalltxt">المالك الرئيسي</span>':'')}
+  </td></tr>`).join('')}</tbody></table></div></div>`;
+  showQR();
+}
+async function addUser(){
+  let name=uName.value.trim(),email=uEmail.value.trim().toLowerCase(),password=uPass.value,role=uRole.value;
+  if(!isAdmin()||(['Admin','Super Admin'].includes(role)&&!isOwner())){alert('لا تملك صلاحية إضافة هذا الدور.');return;}
+  if(!name||!validEmail(email)||!password){alert('الاسم والبريد وكلمة المرور مطلوبة');return;}
+  if(db.users.some(u=>u.email.toLowerCase()===email)){alert('البريد مستخدم مسبقاً');return;}
+  const photo=await compressImage(uPhoto.files[0]);
+  db.users.push({id:'u-'+Date.now(),name,email,password,role,nationalId:uNid.value,phone:uPhone.value,photo,active:true});
+  save();render();
+}
+function showQR(){let id=document.getElementById('qrUser')?.value,box=document.getElementById('qrCanvas');if(!box||!id)return;box.innerHTML='';if(window.QRCode)new QRCode(box,{text:'FC:'+id,width:150,height:150});else box.textContent='تعذر تحميل مولد QR';}
+function downloadQR(){let box=document.querySelector('#qrCanvas canvas');if(!box){alert('اختر مستخدماً وانتظر ظهور الرمز');return;}let a=document.createElement('a');a.href=box.toDataURL('image/png');a.download='FLOW-CONTROL-QR.png';a.click();}
+function toggleUser(id){let u=db.users.find(x=>x.id===id);if(!canManage(u))return;u.active=u.active===false;save();render();}
+window.addEventListener('DOMContentLoaded',startPolling);
+</script></body></html>
